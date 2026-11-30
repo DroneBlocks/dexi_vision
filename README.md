@@ -7,7 +7,7 @@ Node-RED via rosbridge, from Python, or from any ROS 2 subscriber.
 | Node | Publishes | What it finds | Docs |
 |---|---|---|---|
 | `color_detection_node.py` | `/color_detections` | Colored regions (HSV ranges) | [docs/color-detection.md](docs/color-detection.md) |
-| `bar_counter_node.py` | `/bar_detections` | White bars in a black disc: `bars_0` to `bars_3` | [docs/bar-counter.md](docs/bar-counter.md) |
+| `bar_counter_node.py` | `/bar_detections` | White bars in a black disc: `bars_1` to `bars_3` | [docs/bar-counter.md](docs/bar-counter.md) |
 
 ## Quick start
 
@@ -29,10 +29,9 @@ as `/yolo_detections`. `class_name` is one of:
 | `bars_1` | 1 white bar in a black disc |
 | `bars_2` | 2 bars |
 | `bars_3` | 3 bars |
-| `bars_0` | plain black disc |
 
 Nothing is published when the disc cannot be read (too far, tilted, bars
-merged), so no message means "not sure", not `bars_0`. An answer is only
+merged, or a plain disc with no bars), so no message means "no answer". An answer is only
 published once it wins 3 of the last 5 frames. The node runs at 2 Hz by
 default and reads reliably from 0.5 to 1.0 m above a 3 in disc.
 
