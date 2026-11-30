@@ -9,7 +9,6 @@ other detector:
     1 bar  -> bars_1
     2 bars -> bars_2
     3 bars -> bars_3
-    0 bars -> bars_0   (plain black disc)
 
 Nothing is published when the disc cannot be read (too far, tilted, bars
 merged). No message means "not sure", not "no bars".
@@ -80,6 +79,11 @@ class BarCounterNode(Node):
         self.votes.append(reading)
         top, count = Counter(r.label for r in self.votes).most_common(1)[0]
         if top is None or count < self.vote_min:
+            return
+        # A plain black disc (0 bars) is not an answer in the AVR game, and dark
+        # shapes that pass as one (a screen, a tag, a box) are the common false
+        # reading, so it is never published.
+        if top == "bars_0":
             return
         agree = [r for r in self.votes if r.label == top]
 

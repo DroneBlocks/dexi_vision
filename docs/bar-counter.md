@@ -60,8 +60,8 @@ inside the yellow ring, so the edge of the cup is not mistaken for a bar.
 
 ![Bar pixels](images/2_bar_pixels.png)
 
-If there are no bright pixels at all, the circle is blank, and the answer is
-`bars_0`.
+If there are no bright pixels at all, the circle is blank. A blank circle is not
+an answer in the AVR game, so DEXI says nothing.
 
 > **Behind the scenes:** this is a second round of thresholding, done only inside the circle, with its own cut-off. Looking at one small area instead of the whole picture is called a **region of interest**.
 
@@ -96,15 +96,14 @@ last 5 answers and only reports when at least 3 of them agree.
 
 ![The vote](images/5_vote.png)
 
-The answer goes out on the ROS topic `/bar_detections` as `bars_1`, `bars_2`,
-`bars_3` or `bars_0`. Your Node-RED flow turns that into an LED color.
+The answer goes out on the ROS topic `/bar_detections` as `bars_1`, `bars_2` or
+`bars_3`. Your Node-RED flow turns that into an LED color.
 
 ## When it says nothing
 
 If DEXI is too high (above about 1.25 m), the circle is too small to read.
-If the bars blur together, or the steps disagree, it also says nothing. No
-answer means "I am not sure", which is different from `bars_0`, "I see a
-blank circle".
+If the bars blur together, the steps disagree, or the circle is blank, it also
+says nothing. No answer means "nothing to report".
 
 ---
 
