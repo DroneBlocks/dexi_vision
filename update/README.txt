@@ -18,6 +18,8 @@ Install
 4. Open a terminal (menu > Terminal > New Terminal) and run:
        tar xzf @TARBALL@
        bash @DIR@/install.sh
+   If your browser already unpacked the download into a folder (Safari does),
+   drag the folder in instead and run only the second line.
 5. When it says Done, power the drone off and on.
 
 Undo

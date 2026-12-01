@@ -33,13 +33,15 @@ which_version() {   # which known bar counter is in directory $1, or "modified"
     echo modified
 }
 
-copy_set() {   # copy FILES from $1 to $2, keeping the node executable
-    local f
+copy_set() {   # copy FILES from $1 to $2 (as $AS when $2 is the workspace), node executable, owned by dexi
+    local f as=""
+    [ "$2" = "$D" ] && as="$AS"
     for f in "${FILES[@]}"; do
-        cp "$1/$f" "$2/$f.new" && mv -f "$2/$f.new" "$2/$f"
+        $as cp "$1/$f" "$2/$f.new" && $as mv -f "$2/$f.new" "$2/$f"
     done
-    chmod 755 "$2/lib/dexi_vision/bar_counter_node.py"
-    chmod 644 "$2/lib/dexi_vision/bar_counter.py" "$2/share/dexi_vision/config/bar_counter_params.yaml"
+    $as chmod 755 "$2/lib/dexi_vision/bar_counter_node.py"
+    $as chmod 644 "$2/lib/dexi_vision/bar_counter.py" "$2/share/dexi_vision/config/bar_counter_params.yaml"
+    if [ -n "$as" ] || [ "$(id -u)" = 0 ]; then for f in "${FILES[@]}"; do $as chown dexi:dexi "$2/$f"; done; fi
 }
 
 done_msg() {
@@ -50,8 +52,16 @@ done_msg() {
 }
 
 [ -d "$D" ] || fail "no DEXI workspace at $D. Run this on the drone."
-[ -w "$D/lib/dexi_vision" ] || fail "cannot write to $D. Run as the dexi user (code-server terminal or ssh dexi@...)."
+# The workspace is the dexi user's (first boot chowns /home/dexi). If something made
+# it root's, use sudo, which needs no password on DEXI, and give the files back to dexi.
+AS=""
+if [ ! -w "$D/lib/dexi_vision" ] || [ ! -w "$D/share/dexi_vision/config" ]; then
+    sudo -n true 2>/dev/null || fail "cannot write to $D and sudo needs a password. Run: sudo bash $0 $*"
+    AS="sudo -n"
+fi
 mkdir -p "$(dirname "$LOG")"
+# Run with sudo anyway? Keep the backup and log the dexi user's, so a later run without sudo works.
+[ "$(id -u)" = 0 ] && trap 'chown -R dexi:dexi /home/dexi/.dexi-backup 2>/dev/null || true' EXIT
 OS=$(cat /etc/dexi-version 2>/dev/null || echo unknown)
 CUR=$(which_version "$D")
 say "DEXI-OS $OS, bar counter now: $CUR"
