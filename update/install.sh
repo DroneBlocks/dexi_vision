@@ -45,6 +45,9 @@ copy_set() {   # copy FILES from $1 to $2 (as $AS when $2 is the workspace), nod
 }
 
 done_msg() {
+    # The next step is pulling the power: flush the new files, backup and log to the SD card
+    # first, or the ones written last (backup, log) come back empty after the power cycle.
+    sync
     say ""
     say "Done: bar counter $1."
     say "Now power the drone off and on (battery or power supply)."
@@ -69,6 +72,7 @@ say "DEXI-OS $OS, bar counter now: $CUR"
 if [ "${1:-}" = "--rollback" ]; then
     [ -d "$BACKUP" ] || fail "no backup found at $BACKUP."
     OLD=$(which_version "$BACKUP")
+    case "$OLD" in modified|missing) fail "the backup at $BACKUP is incomplete or damaged." ;; esac
     copy_set "$BACKUP" "$D"
     [ "$(which_version "$D")" = "$OLD" ] || fail "rollback check failed; contact DroneBlocks support."
     echo "$(date -Is) rollback $CUR -> $OLD (DEXI-OS $OS)" >> "$LOG"
