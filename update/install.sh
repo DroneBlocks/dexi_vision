@@ -1,5 +1,5 @@
 #!/bin/bash
-# Bar counter update for a drone already flashed with DEXI-OS v0.24 or v0.24.1.
+# Bar counter update for a drone on DEXI-OS v0.24 or later.
 # Runs on the drone, no internet needed:
 #   bash install.sh             install the new bar counter
 #   bash install.sh --rollback  put the previous bar counter back

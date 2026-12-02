@@ -20,7 +20,7 @@ REPO = os.path.dirname(HERE)
 FILES = [("src/bar_counter.py", "lib/dexi_vision/bar_counter.py"),
          ("src/bar_counter_node.py", "lib/dexi_vision/bar_counter_node.py"),
          ("config/bar_counter_params.yaml", "share/dexi_vision/config/bar_counter_params.yaml")]
-# Every bar counter that shipped in a DEXI-OS image: v0.24 (v0.2.0), v0.24.1 (v0.2.1).
+# Every bar counter that shipped in a DEXI-OS image: v0.24 (v0.2.0), v0.24.1-rc1 (v0.2.1).
 KNOWN = {"v0.2.0": "9ebd787", "v0.2.1": "v0.2.1"}
 
 

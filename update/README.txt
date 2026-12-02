@@ -1,8 +1,9 @@
 DEXI bar counter update @VERSION@
 =================================
 
-For a drone already flashed with DEXI-OS v0.24 or v0.24.1. DEXI-OS v0.24.2 and
-later already include it. No internet is needed on the drone.
+For any drone on DEXI-OS v0.24 or later. If the drone already has it, the
+installer says "Already up to date" and changes nothing. No internet is needed
+on the drone.
 
 What changes
 - The bar counter no longer reads dark squares and rectangles (a screen, an
