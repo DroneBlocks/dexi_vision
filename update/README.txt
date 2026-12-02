@@ -10,6 +10,8 @@ What changes
   AprilTag border, a box) as bar discs.
 - A plain black disc with no bars is no longer reported as bars_0: in the AVR
   game a blank disc is not an answer, so DEXI stays silent.
+- In the AVR 2026 Vision Node-RED example, the LED ring no longer turns off
+  over a blank disc; it keeps the last color.
 Nothing else on the drone changes. Your Node-RED flows are not touched.
 
 Install
