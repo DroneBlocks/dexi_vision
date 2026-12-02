@@ -12,15 +12,17 @@ What changes
 Nothing else on the drone changes. Your Node-RED flows are not touched.
 
 Install
-1. Connect your computer to the drone's Wi-Fi (dexi-XXXX).
-2. Open http://192.168.4.1:9999 in a browser (code-server) and sign in.
-3. Drag this file (@TARBALL@) into the file list on the left.
-4. Open a terminal (menu > Terminal > New Terminal) and run:
-       tar xzf @TARBALL@
-       bash @DIR@/install.sh
+1. While you still have internet, download @TARBALL@ to your
+   computer. The next step disconnects you from the internet.
+2. Connect your computer to the drone's Wi-Fi (dexi-XXXX).
+3. Open http://192.168.4.1:9999 in a browser (code-server) and sign in.
+4. Drag @TARBALL@ into the file list on the left.
+5. Open a terminal (menu > Terminal > New Terminal) and run:
+       tar xzf @TARBALL@ && bash @DIR@/install.sh
    If your browser already unpacked the download into a folder (Safari does),
-   drag the folder in instead and run only the second line.
-5. When it says Done, power the drone off and on.
+   drag the folder in instead and run only:
+       bash @DIR@/install.sh
+6. When it says Done, power the drone off and on.
 
 Undo
        bash @DIR@/install.sh --rollback
